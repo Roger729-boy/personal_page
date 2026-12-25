@@ -3,258 +3,233 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="林士翔的個人介紹頁面，分享興趣、專長與社群媒體。">
-  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="林士翔的個人介紹頁面，分享興趣、專長、經歷與社群媒體。">
+  <meta name="theme-color" content="#f4f8ff">
   <title>林士翔｜自我介紹</title>
   <style>
     :root {
-      --background: #f5f7fb;
-      --surface: #ffffff;
-      --surface-soft: #edf4ff;
-      --text: #172033;
-      --muted: #667085;
-      --line: #e2e8f0;
-      --accent: #1976f3;
-      --accent-dark: #105ec7;
+      --bg:#f4f8ff; --white:#fff; --ink:#14213d; --muted:#64748b;
+      --blue:#1677ff; --blue-dark:#0756c9; --blue-pale:#e8f2ff;
+      --line:#dce8f8; --shadow:0 18px 50px rgba(24,87,165,.10);
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--text);
-      background: var(--background);
-      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{
+      margin:0;min-height:100vh;color:var(--ink);
+      background:radial-gradient(circle at 8% 12%,rgba(22,119,255,.11),transparent 24rem),
+      radial-gradient(circle at 92% 38%,rgba(74,164,255,.12),transparent 26rem),var(--bg);
+      font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:hidden
     }
-    a { color: inherit; }
-    .wrap { width: min(1000px, calc(100% - 40px)); margin: 0 auto; }
-    header { padding: 26px 0; border-bottom: 1px solid var(--line); }
-    .brand { color: var(--accent-dark); font-size: .9rem; font-weight: 900; letter-spacing: .16em; }
-    .hero {
-      min-height: 62vh;
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      align-items: center;
-      gap: 48px;
-      padding: 64px 0 76px;
+    body::before{
+      content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.3;
+      background-image:radial-gradient(#8abaff 1px,transparent 1px);background-size:28px 28px;
+      mask-image:linear-gradient(to bottom,black,transparent 78%)
     }
-    .eyebrow {
-      display: inline-block;
-      padding: 8px 14px;
-      border: 1px solid #c9ddff;
-      border-radius: 999px;
-      color: var(--accent-dark);
-      background: var(--surface-soft);
-      font-size: .85rem;
-      font-weight: 700;
-      letter-spacing: .1em;
+    a{color:inherit}
+    .wrap{width:min(1100px,calc(100% - 42px));margin:0 auto}
+    .site-header{position:sticky;top:0;z-index:20;padding:16px 0;background:rgba(255,255,255,.82);
+      backdrop-filter:blur(16px);border-bottom:1px solid rgba(220,232,248,.9)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{color:var(--blue-dark);font-size:.88rem;font-weight:950;letter-spacing:.15em}
+    .nav-links{display:flex;gap:22px;align-items:center;font-size:.9rem;color:var(--muted)}
+    .nav-links a{text-decoration:none;transition:color .2s}.nav-links a:hover{color:var(--blue)}
+    .hero{position:relative;min-height:650px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;
+      gap:54px;padding:78px 0 88px}
+    .hero-copy{position:relative;z-index:2}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border:1px solid #c9e0ff;
+      border-radius:999px;color:var(--blue-dark);background:rgba(255,255,255,.88);
+      box-shadow:0 8px 24px rgba(22,119,255,.08);font-size:.82rem;font-weight:850;letter-spacing:.12em}
+    .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px #dcecff}
+    .hero-kicker{margin-top:24px;color:var(--blue);font-size:.9rem;font-weight:900;letter-spacing:.2em}
+    h1{margin:16px 0 18px;font-size:clamp(3.5rem,8vw,6.8rem);line-height:1.02;letter-spacing:-.055em}
+    h1 span{color:transparent;background:linear-gradient(105deg,#0756c9 5%,#1686ff 55%,#63bdff 100%);
+      -webkit-background-clip:text;background-clip:text}
+    .intro{max-width:550px;color:var(--muted);font-size:1.08rem;line-height:2}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .primary-link,.ghost-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;
+      border-radius:999px;text-decoration:none;font-weight:850;transition:transform .25s,box-shadow .25s,background .25s}
+    .primary-link{color:#fff;background:linear-gradient(110deg,var(--blue-dark),#2995ff);box-shadow:0 12px 26px rgba(22,119,255,.25)}
+    .ghost-link{color:var(--blue-dark);background:#fff;border:1px solid var(--line)}
+    .primary-link:hover,.ghost-link:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(22,119,255,.18)}
+    .hero-visual{position:relative;min-height:440px;display:grid;place-items:center;isolation:isolate;
+      border:1px solid rgba(190,218,252,.9);border-radius:42px;
+      background:linear-gradient(145deg,rgba(226,240,255,.96),rgba(255,255,255,.94));
+      box-shadow:var(--shadow);overflow:hidden;transform-style:preserve-3d;transition:transform .18s ease-out}
+    .hero-visual::before,.hero-visual::after{content:"";position:absolute;border:1px solid rgba(22,119,255,.18);border-radius:50%;z-index:-1}
+    .hero-visual::before{width:370px;height:370px}.hero-visual::after{width:500px;height:500px}
+    .orbit{position:absolute;width:88%;height:88%;border:1px dashed rgba(22,119,255,.22);border-radius:50%;animation:spin 28s linear infinite}
+    .orbit::before{content:"";position:absolute;width:16px;height:16px;top:12%;left:12%;border-radius:50%;background:#36a0ff;box-shadow:0 0 0 8px rgba(54,160,255,.13)}
+    .profile-photo{position:relative;z-index:2;width:min(66%,290px);aspect-ratio:1;border-radius:50%;object-fit:cover;
+      object-position:left center;border:8px solid #fff;box-shadow:0 24px 55px rgba(15,91,190,.24);
+      transform:translateZ(35px);transition:transform .35s}
+    .hero-visual:hover .profile-photo{transform:translateZ(48px) scale(1.035)}
+    .float-chip{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;padding:12px 16px;
+      border:1px solid rgba(255,255,255,.95);border-radius:16px;background:rgba(255,255,255,.92);
+      color:var(--ink);font-weight:850;box-shadow:0 12px 30px rgba(24,87,165,.13);backdrop-filter:blur(10px);
+      animation:float 4.5s ease-in-out infinite}
+    .chip-one{top:13%;left:4%}.chip-two{right:4%;bottom:15%;animation-delay:-2s}
+    .float-chip span{font-size:1.35rem}
+    .hero-glow{position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(54,160,255,.16);filter:blur(35px)}
+    section{padding:48px 0 58px}
+    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}
+    .section-title{margin:0;font-size:clamp(1.65rem,4vw,2.2rem);letter-spacing:-.03em}
+    .section-title::before{content:"";display:inline-block;width:7px;height:1.05em;margin-right:13px;border-radius:9px;
+      background:linear-gradient(var(--blue),#69baff);vertical-align:-2px}
+    .section-subtitle{margin:7px 0 0 20px;color:var(--muted);font-size:.92rem}
+    .section-index{color:#8bbcff;font-size:2.3rem;font-weight:950;letter-spacing:-.06em}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .card{position:relative;padding:28px;border:1px solid rgba(220,232,248,.98);border-radius:24px;
+      background:rgba(255,255,255,.94);box-shadow:0 10px 28px rgba(24,87,165,.055);overflow:hidden;
+      transform-style:preserve-3d;transition:transform .22s,border-color .22s,box-shadow .22s}
+    .card::after{content:"";position:absolute;width:160px;height:160px;right:-90px;top:-95px;border-radius:50%;
+      background:rgba(22,119,255,.07);transition:transform .35s}
+    .card:hover{border-color:#a8ceff;box-shadow:0 20px 42px rgba(22,119,255,.12)}
+    .card:hover::after{transform:scale(1.8)}
+    .card-icon{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;
+      background:linear-gradient(145deg,#eaf4ff,#d9ebff);font-size:1.9rem;box-shadow:inset 0 0 0 1px #d3e7ff}
+    .card h3{position:relative;z-index:1;margin:18px 0 9px;font-size:1.28rem}
+    .card p{position:relative;z-index:1;margin:0;color:var(--muted);line-height:1.85}
+    .tags{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+    .tag{padding:7px 12px;border:1px solid #d5e7ff;border-radius:999px;color:var(--blue-dark);
+      background:#eff6ff;font-size:.84rem;font-weight:750}
+    .award-card{border-top:3px solid #4b9cff}
+    .award-rank{display:inline-flex;margin-top:14px;padding:7px 13px;border-radius:10px;background:#eaf3ff;color:#0756c9;font-weight:900;font-size:.9rem}
+    .social-card{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:30px 34px;
+      border:1px solid #cfe2fb;border-radius:28px;background:linear-gradient(110deg,#fff 0%,#edf6ff 100%);
+      box-shadow:var(--shadow);overflow:hidden}
+    .social-card::after{content:"◎";position:absolute;right:22%;top:-48px;font-size:190px;line-height:1;color:rgba(22,119,255,.055);font-weight:900;pointer-events:none}
+    .social-label{color:var(--blue);font-size:.78rem;font-weight:950;letter-spacing:.16em}
+    .social-card strong{display:block;margin-top:6px;font-size:1.45rem}
+    .social-card p{margin:5px 0 0;color:var(--muted)}
+    .social-link{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;padding:13px 20px;
+      border-radius:999px;background:linear-gradient(110deg,var(--blue-dark),#2995ff);color:#fff;font-weight:900;
+      text-decoration:none;white-space:nowrap;box-shadow:0 12px 25px rgba(22,119,255,.22);
+      transition:transform .25s,box-shadow .25s}
+    .social-link:hover{transform:translateY(-3px);box-shadow:0 17px 32px rgba(22,119,255,.3)}
+    footer{margin-top:24px;padding:28px 0 38px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.9rem}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+    .reveal.is-visible{opacity:1;transform:translateY(0)}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    @media(max-width:760px){
+      .nav-links{gap:12px;font-size:.78rem}
+      .hero{min-height:auto;grid-template-columns:1fr;gap:30px;padding:56px 0 48px}
+      .hero-visual{min-height:340px}.profile-photo{width:min(62%,240px)}
+      .cards{grid-template-columns:1fr}.section-heading{align-items:center}
+      .social-card{align-items:flex-start;flex-direction:column;padding:26px}.social-card::after{right:0}
     }
-    h1 {
-      margin: 22px 0 16px;
-      font-size: clamp(3rem, 8vw, 6rem);
-      line-height: 1.12;
-      letter-spacing: .02em;
+    @media(max-width:440px){
+      .wrap{width:min(100% - 30px,1100px)}.nav-links{gap:9px}.nav-links a{font-size:.72rem}
+      .brand{font-size:.75rem}.hero-visual{min-height:300px}.float-chip{padding:9px 11px;font-size:.82rem}
+      .section-index{font-size:1.8rem}
     }
-    h1 span { color: var(--accent); }
-    .intro { max-width: 540px; color: var(--muted); font-size: 1.08rem; line-height: 2; }
-    .hero-art {
-      position: relative;
-      display: grid;
-      place-items: center;
-      min-height: 320px;
-      border: 1px solid #d8e6fb;
-      border-radius: 28px;
-      background: linear-gradient(145deg, #eaf3ff, #ffffff);
-      overflow: hidden;
-    }
-    .hero-art::before, .hero-art::after {
-      content: "";
-      position: absolute;
-      border: 1px solid #c9ddff;
-      border-radius: 50%;
-    }
-    .hero-art::before { width: 260px; height: 260px; }
-    .hero-art::after { width: 360px; height: 360px; }
-    .profile-photo {
-      z-index: 1;
-      width: min(72%, 250px);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: left center;
-      border: 5px solid #ffffff;
-      box-shadow: 0 12px 32px rgba(25, 118, 243, .18);
-    }
-    section { padding: 28px 0 64px; }
-    .section-title { margin: 0 0 24px; font-size: 1.8rem; }
-    .section-title::before {
-      content: "";
-      display: inline-block;
-      width: 5px;
-      height: 1em;
-      margin-right: 12px;
-      border-radius: 8px;
-      background: var(--accent);
-      vertical-align: -2px;
-    }
-    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .card {
-      padding: 28px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: var(--surface);
-      box-shadow: 0 8px 24px rgba(23, 32, 51, .035);
-      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
-    }
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: #b8d2fa;
-      box-shadow: 0 12px 28px rgba(25, 118, 243, .08);
-    }
-    .card-icon { font-size: 2.2rem; }
-    .card h3 { margin: 14px 0 8px; font-size: 1.3rem; }
-    .card p { margin: 0; color: var(--muted); line-height: 1.8; }
-    .tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
-    .tag {
-      padding: 7px 12px;
-      border: 1px solid #d5e5ff;
-      border-radius: 999px;
-      color: var(--accent-dark);
-      background: var(--surface-soft);
-      font-size: .85rem;
-      font-weight: 600;
-    }
-    .social-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 24px 28px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: var(--surface);
-      box-shadow: 0 8px 24px rgba(23, 32, 51, .035);
-    }
-    .social-card p { margin: 5px 0 0; color: var(--muted); }
-    .social-link {
-      display: inline-block;
-      padding: 11px 18px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #ffffff;
-      font-weight: 800;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background .2s ease, transform .2s ease;
-    }
-    .social-link:hover { background: var(--accent-dark); transform: translateY(-2px); }
-    footer {
-      padding: 24px 0 38px;
-      border-top: 1px solid var(--line);
-      text-align: center;
-      color: var(--muted);
-      font-size: .9rem;
-    }
-    @media (max-width: 700px) {
-      .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 42px; }
-      .hero-art { min-height: 240px; }
-      .cards { grid-template-columns: 1fr; }
-      .social-card { align-items: flex-start; flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .card, .social-link { transition: none; }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;
+      animation-iteration-count:1!important;transition-duration:.01ms!important}
+      .reveal{opacity:1;transform:none}
     }
   </style>
 </head>
 <body>
-  <header class="wrap">
-    <div class="brand">MY PROFILE / 林士翔</div>
+  <header class="site-header">
+    <div class="wrap nav">
+      <div class="brand">MY PROFILE / 林士翔</div>
+      <nav class="nav-links" aria-label="主要導覽">
+        <a href="#about">關於我</a><a href="#interests">興趣專長</a><a href="#awards">獲獎紀錄</a><a href="#social">社群</a>
+      </nav>
+    </div>
   </header>
 
   <main class="wrap">
-    <div class="hero">
-      <div>
+    <div class="hero" id="about">
+      <div class="hero-copy">
         <span class="eyebrow">HELLO, NICE TO MEET YOU</span>
+        <div class="hero-kicker">WELCOME TO MY WORLD</div>
         <h1>我是<br><span>林士翔</span></h1>
         <p class="intro">嗨！歡迎來到我的個人介紹頁面。我平常喜歡打籃球，也喜歡和朋友一起打麻將。至於我的專長，就是睡覺！希望透過這個頁面，讓大家更認識我。</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#awards">看看我的經歷 <span>↘</span></a>
+          <a class="ghost-link" href="#social">聯絡我的社群</a>
+        </div>
       </div>
-      <div class="hero-art" aria-label="個人照片"><img class="profile-photo" src="./1000019644.jpg" alt="林士翔的個人照片"></div>
+      <div class="hero-visual" aria-label="個人照片互動展示">
+        <div class="hero-glow"></div><div class="orbit"></div>
+        <img class="profile-photo" src="./1000019644.jpg" alt="林士翔的個人照片">
+        <div class="float-chip chip-one"><span>🏀</span>熱愛運動</div>
+        <div class="float-chip chip-two"><span>🏆</span>持續挑戰</div>
+      </div>
     </div>
 
-    <section>
-      <h2 class="section-title">興趣與專長</h2>
+    <section id="interests" class="reveal">
+      <div class="section-heading"><div><h2 class="section-title">興趣與專長</h2><p class="section-subtitle">生活裡的小熱情，組成獨一無二的我。</p></div><div class="section-index">01</div></div>
       <div class="cards">
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">🏀</div>
-          <h3>打籃球</h3>
-          <p>享受在球場上運動、投籃，以及和隊友合作的樂趣。</p>
-          <div class="tags"><span class="tag">運動</span><span class="tag">團隊合作</span></div>
-        </article>
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">🀄</div>
-          <h3>打麻將</h3>
-          <p>喜歡動動腦筋，享受和朋友一起遊戲的時光。</p>
-          <div class="tags"><span class="tag">休閒</span><span class="tag">動動腦</span></div>
-        </article>
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">😴</div>
-          <h3>專長：睡覺</h3>
-          <p>睡眠就是我的充電方式，休息好了再繼續出發！</p>
-          <div class="tags"><span class="tag">睡眠高手</span><span class="tag">充電中</span></div>
-        </article>
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">✨</div>
-          <h3>關於我</h3>
-          <p>喜歡簡單自在的生活，認真享受自己的興趣。</p>
-          <div class="tags"><span class="tag">做自己</span><span class="tag">保持熱情</span></div>
-        </article>
+        <article class="card"><div class="card-icon" aria-hidden="true">🏀</div><h3>打籃球</h3><p>享受在球場上運動、投籃，以及和隊友合作的樂趣。</p><div class="tags"><span class="tag">運動</span><span class="tag">團隊合作</span></div></article>
+        <article class="card"><div class="card-icon" aria-hidden="true">🀄</div><h3>打麻將</h3><p>喜歡動動腦筋，享受和朋友一起遊戲的時光。</p><div class="tags"><span class="tag">休閒</span><span class="tag">動動腦</span></div></article>
+        <article class="card"><div class="card-icon" aria-hidden="true">😴</div><h3>專長：睡覺</h3><p>睡眠就是我的充電方式，休息好了再繼續出發！</p><div class="tags"><span class="tag">睡眠高手</span><span class="tag">充電中</span></div></article>
+        <article class="card"><div class="card-icon" aria-hidden="true">✨</div><h3>關於我</h3><p>喜歡簡單自在的生活，認真享受自己的興趣。</p><div class="tags"><span class="tag">做自己</span><span class="tag">保持熱情</span></div></article>
       </div>
     </section>
 
-    <section>
-      <h2 class="section-title">個人經歷與獲獎紀錄</h2>
+    <section id="awards" class="reveal">
+      <div class="section-heading"><div><h2 class="section-title">個人經歷與獲獎紀錄</h2><p class="section-subtitle">每一次努力，都值得被好好記錄。</p></div><div class="section-index">02</div></div>
       <div class="cards">
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">🎵</div>
-          <h3>宜蘭縣學生音樂比賽</h3>
-          <p>團體組特優</p>
-          <div class="tags"><span class="tag">特優</span><span class="tag">宜蘭縣</span></div>
-        </article>
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">🏆</div>
-          <h3>全國學生音樂比賽</h3>
-          <p>團體組特優</p>
-          <div class="tags"><span class="tag">特優</span><span class="tag">全國賽</span></div>
-        </article>
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">🎼</div>
-          <h3>日本大阪國際木笛大賽</h3>
-          <p>銀賞獎</p>
-          <div class="tags"><span class="tag">銀賞</span><span class="tag">國際賽事</span></div>
-        </article>
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">🥇</div>
-          <h3>宜蘭縣技藝競賽</h3>
-          <p>第一名</p>
-          <div class="tags"><span class="tag">第一名</span><span class="tag">技藝競賽</span></div>
-        </article>
+        <article class="card award-card"><div class="card-icon" aria-hidden="true">🎵</div><h3>宜蘭縣學生音樂比賽</h3><p>團體組特優</p><span class="award-rank">EXCELLENCE</span><div class="tags"><span class="tag">特優</span><span class="tag">宜蘭縣</span></div></article>
+        <article class="card award-card"><div class="card-icon" aria-hidden="true">🏆</div><h3>全國學生音樂比賽</h3><p>團體組特優</p><span class="award-rank">EXCELLENCE</span><div class="tags"><span class="tag">特優</span><span class="tag">全國賽</span></div></article>
+        <article class="card award-card"><div class="card-icon" aria-hidden="true">🎼</div><h3>日本大阪國際木笛大賽</h3><p>銀賞獎</p><span class="award-rank">SILVER AWARD</span><div class="tags"><span class="tag">銀賞</span><span class="tag">國際賽事</span></div></article>
+        <article class="card award-card"><div class="card-icon" aria-hidden="true">🥇</div><h3>宜蘭縣技藝競賽</h3><p>第一名</p><span class="award-rank">1ST PLACE</span><div class="tags"><span class="tag">第一名</span><span class="tag">技藝競賽</span></div></article>
       </div>
     </section>
 
-    <section>
-      <h2 class="section-title">社群媒體</h2>
+    <section id="social" class="reveal">
+      <div class="section-heading"><div><h2 class="section-title">社群媒體</h2><p class="section-subtitle">歡迎到 Instagram 找我。</p></div><div class="section-index">03</div></div>
       <div class="social-card">
-        <div>
-          <strong>Instagram</strong>
-          <p>@shixiang_0729</p>
-        </div>
+        <div><div class="social-label">LET'S CONNECT</div><strong>Instagram</strong><p>@shixiang_0729</p></div>
         <a class="social-link" href="https://www.instagram.com/shixiang_0729/" target="_blank" rel="noopener noreferrer">前往我的 IG ↗</a>
       </div>
     </section>
   </main>
 
   <footer>© <span id="year"></span> 林士翔 · 感謝來訪！</footer>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // 區塊進入畫面時平滑顯示
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => revealObserver.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add("is-visible"));
+    }
+
+    // 桌面滑鼠互動：卡片微傾斜與主視覺 3D 效果
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (finePointer) {
+      document.querySelectorAll(".card").forEach(card => {
+        card.addEventListener("pointermove", event => {
+          const rect = card.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width;
+          const y = (event.clientY - rect.top) / rect.height;
+          card.style.transform = `perspective(900px) rotateX(${(0.5-y)*5}deg) rotateY(${(x-0.5)*5}deg) translateY(-4px)`;
+        });
+        card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+      });
+      const visual = document.querySelector(".hero-visual");
+      visual.addEventListener("pointermove", event => {
+        const rect = visual.getBoundingClientRect();
+        const x = (event.clientX-rect.left)/rect.width-.5;
+        const y = (event.clientY-rect.top)/rect.height-.5;
+        visual.style.transform = `perspective(1000px) rotateY(${x*5}deg) rotateX(${-y*5}deg)`;
+      });
+      visual.addEventListener("pointerleave", () => { visual.style.transform = ""; });
+    }
+  </script>
 </body>
 </html>
