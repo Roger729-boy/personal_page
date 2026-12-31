@@ -228,6 +228,37 @@
     :root[data-theme="dark"] .ghost-link{background:#12213a;border-color:#304563;color:#a9caff}
     :root[data-theme="dark"] footer{border-top-color:#263b59}
     
+
+    /* 首頁三個主題按鍵 */
+    .topic-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:590px}
+    .topic-button{display:flex;align-items:center;gap:9px;min-height:54px;padding:11px 13px;border:1px solid #cfe2fb;
+      border-radius:15px;background:rgba(255,255,255,.9);color:var(--blue-dark);text-decoration:none;font-weight:900;
+      box-shadow:0 8px 22px rgba(22,119,255,.07);transition:transform .22s,border-color .22s,box-shadow .22s}
+    .topic-button:hover{transform:translateY(-4px);border-color:#78b5ff;box-shadow:0 14px 28px rgba(22,119,255,.16)}
+    .topic-number{font-size:.68rem;color:#7caee9;letter-spacing:.04em}
+    .topic-arrow{margin-left:auto;font-size:1rem}
+    .profile-social{position:relative;z-index:4;width:min(88%,360px);margin:17px auto 22px;text-align:center}
+    .profile-social-title{display:block;margin-bottom:9px;color:var(--blue-dark);font-size:.68rem;font-weight:950;letter-spacing:.18em}
+    .profile-social-links{display:flex;justify-content:center;gap:9px}
+    .profile-social-links a{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border:1px solid #cfe2fb;border-radius:999px;
+      background:rgba(255,255,255,.94);color:var(--blue-dark);font-size:.82rem;font-weight:850;text-decoration:none;
+      box-shadow:0 7px 18px rgba(22,119,255,.08);transition:transform .2s,background .2s}
+    .profile-social-links a:hover{transform:translateY(-2px);background:#edf6ff}
+    .profile-github-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:8px 10px;
+      border:1px solid #d5e6fa;border-radius:12px;background:rgba(255,255,255,.82);color:var(--muted);font-size:.72rem;font-weight:800}
+    .profile-github-toggle .visibility-switch{flex:none;transform:scale(.82);transform-origin:right center}
+    .profile-github-card{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:8px;padding:9px 12px;
+      border:1px solid #d5e6fa;border-radius:12px;background:rgba(255,255,255,.86);font-size:.78rem}
+    .profile-github-card .github-profile-mark{display:grid;place-items:center;width:27px;height:27px;margin:0;border-radius:9px}
+    .profile-github-card .github-profile-mark svg{width:17px;height:17px}
+    .profile-github-card strong{color:var(--ink)}
+    .profile-github-card>span:last-child{color:var(--muted)}
+    :root[data-theme="dark"] .topic-button,:root[data-theme="dark"] .profile-social-links a,
+    :root[data-theme="dark"] .profile-github-toggle,:root[data-theme="dark"] .profile-github-card{
+      background:rgba(16,29,49,.94);border-color:#304563;color:#a9caff}
+    :root[data-theme="dark"] .profile-github-card strong{color:#e7f0ff}
+    @media(max-width:760px){.topic-actions{grid-template-columns:1fr;max-width:100%}.topic-button{min-height:48px}}
+    @media(max-width:440px){.profile-social{width:94%}.profile-social-links a{padding:8px 12px}}
   </style>
 </head>
 <body>
@@ -260,14 +291,32 @@
         <div class="hero-kicker">WELCOME TO MY WORLD</div>
         <h1>我是<br><span>林士翔</span></h1>
         <p class="intro">嗨！歡迎來到我的個人介紹頁面。我平常喜歡打籃球，也喜歡和朋友一起打麻將；同時對音樂、電子、資訊與程式設計充滿興趣。希望透過這個頁面，讓大家更認識我。</p>
-        <div class="hero-actions">
-          <a class="primary-link" href="#awards">看看我的經歷 <span>↘</span></a>
-          <a class="ghost-link" href="#social">聯絡我的社群</a>
+        <div class="hero-actions topic-actions" aria-label="個人介紹主題">
+          <a class="topic-button" href="#interests"><span class="topic-number">01</span><span>興趣</span><span class="topic-arrow">↗</span></a>
+          <a class="topic-button" href="#awards"><span class="topic-number">02</span><span>個人經歷</span><span class="topic-arrow">↗</span></a>
+          <a class="topic-button" href="#social"><span class="topic-number">03</span><span>社群媒體</span><span class="topic-arrow">↗</span></a>
         </div>
       </div>
       <div class="hero-visual" aria-label="個人照片互動展示">
         <div class="hero-glow"></div><div class="orbit"></div>
         <img class="profile-photo" src="./1000019644.jpg" alt="林士翔的個人照片">
+        <div class="profile-social" id="social">
+          <span class="profile-social-title">LET'S CONNECT</span>
+          <div class="profile-social-links">
+            <a href="https://www.instagram.com/shixiang_0729/" target="_blank" rel="noopener noreferrer" aria-label="前往 Instagram">Instagram <span>↗</span></a>
+            <a href="https://github.com/Roger729-boy" target="_blank" rel="noopener noreferrer" aria-label="前往 GitHub">GitHub <span>↗</span></a>
+          </div>
+          <div class="profile-github-toggle">
+            <span>顯示 GitHub｜Sir_Roger・音樂鬼才</span>
+            <button class="visibility-switch is-on" id="githubToggle" type="button" role="switch" aria-checked="true" aria-controls="githubProfile">
+              <span class="switch-thumb"></span><span class="sr-only">切換 GitHub 個人資訊顯示</span>
+            </button>
+          </div>
+          <div class="profile-github-card" id="githubProfile">
+            <span class="github-profile-mark" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></span>
+            <strong>Sir_Roger</strong><span>音樂鬼才</span>
+          </div>
+        </div>
         <div class="float-chip chip-one"><svg class="lucide-icon" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="activity"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>熱愛運動</div>
         <div class="float-chip chip-two"><svg class="lucide-icon" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="trophy"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"/></svg>持續挑戰</div>
       </div>
@@ -305,33 +354,6 @@
     </section>
 
 
-    <section id="social" class="reveal">
-      <div class="section-heading"><div><span class="section-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6l10 10-6 6L4 10Z"/><path d="M8 8h.01"/></svg># 社群媒體</span><h2 class="section-title">社群媒體</h2><p class="section-subtitle">歡迎到 Instagram 找我。</p></div><div class="section-index">05</div></div>
-      <div class="social-card">
-        <div><div class="social-label">LET'S CONNECT</div><strong>Instagram</strong><p>@shixiang_0729</p></div>
-        <a class="social-link" href="https://www.instagram.com/shixiang_0729/" target="_blank" rel="noopener noreferrer">前往我的 IG ↗</a>
-      </div>
-      <div class="github-toggle-row">
-        <div class="github-toggle-label">
-          <svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><circle cx="15" cy="12" r="3"/></svg>
-          <span>顯示 GitHub</span>
-        </div>
-        <button class="visibility-switch is-on" id="githubToggle" type="button" role="switch" aria-checked="true" aria-controls="githubProfile">
-          <span class="switch-thumb"></span><span class="sr-only">切換 GitHub 個人資訊顯示</span>
-        </button>
-      </div>
-      <div class="github-profile-card" id="githubProfile">
-        <div class="github-profile-mark" aria-hidden="true">
-          <svg class="lucide-icon" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-        </div>
-        <div class="github-profile-copy">
-          <span class="social-label">GITHUB PROFILE</span>
-          <strong>Sir_Roger</strong>
-          <p>音樂鬼才</p>
-        </div>
-        <a class="social-link" href="https://github.com/Roger729-boy" target="_blank" rel="noopener noreferrer">前往 GitHub ↗</a>
-      </div>
-    </section>
   </main>
 
   <footer>© <span id="year"></span> 林士翔 · 感謝來訪！</footer>
