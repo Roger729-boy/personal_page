@@ -109,6 +109,26 @@
     footer{margin-top:24px;padding:28px 0 38px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.9rem}
     .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
     .reveal.is-visible{opacity:1;transform:translateY(0)}
+    .quote-banner{
+      position:relative;display:flex;align-items:center;justify-content:center;gap:14px;
+      margin:34px auto 0;padding:20px 26px;max-width:900px;text-align:center;
+      border:1px solid #cfe2fb;border-radius:22px;
+      background:linear-gradient(110deg,rgba(255,255,255,.98),#eaf4ff);
+      box-shadow:0 14px 34px rgba(22,119,255,.10);
+      color:#0756c9;font-size:clamp(1rem,2.4vw,1.35rem);font-weight:900;line-height:1.8;
+      animation:bounce-bottom 1.1s both;
+    }
+    .quote-banner::before{content:"“";font-family:Georgia,serif;font-size:3.2rem;line-height:.5;color:#70b5ff}
+    @keyframes bounce-bottom{
+      0%{transform:translateY(45px);animation-timing-function:ease-in;opacity:0}
+      38%{transform:translateY(0);animation-timing-function:ease-out;opacity:1}
+      55%{transform:translateY(24px);animation-timing-function:ease-in}
+      72%{transform:translateY(0);animation-timing-function:ease-out}
+      81%{transform:translateY(9px);animation-timing-function:ease-in}
+      90%{transform:translateY(0);animation-timing-function:ease-out}
+      95%{transform:translateY(3px);animation-timing-function:ease-in}
+      100%{transform:translateY(0);animation-timing-function:ease-out;opacity:1}
+    }
     @keyframes spin{to{transform:rotate(360deg)}}
     @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
     @media(max-width:760px){
@@ -141,6 +161,7 @@
   </header>
 
   <main class="wrap">
+    <div class="quote-banner">風雨終會過去，但你要學會如何在雨中跳舞</div>
     <div class="hero" id="about">
       <div class="hero-copy">
         <span class="eyebrow">HELLO, NICE TO MEET YOU</span>
