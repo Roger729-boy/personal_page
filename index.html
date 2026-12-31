@@ -259,6 +259,28 @@
     :root[data-theme="dark"] .profile-github-card strong{color:#e7f0ff}
     @media(max-width:760px){.topic-actions{grid-template-columns:1fr;max-width:100%}.topic-button{min-height:48px}}
     @media(max-width:440px){.profile-social{width:94%}.profile-social-links a{padding:8px 12px}}
+
+    /* 調整大頭貼展示區：避免「持續挑戰」標籤與社群連結重疊 */
+    .hero-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+      min-height:590px;padding:76px 24px 30px;overflow:hidden}
+    .profile-photo{flex:none;width:min(58%,260px);margin:0}
+    .profile-social{flex:none;width:min(88%,360px);margin:0 auto;z-index:4}
+    .float-chip{z-index:5}
+    .chip-one{top:22px;left:22px}
+    .chip-two{top:22px;right:22px;bottom:auto}
+    @media(max-width:760px){
+      .hero-visual{min-height:540px;padding:74px 16px 26px;gap:12px}
+      .profile-photo{width:min(58%,220px)}
+      .chip-one{top:15px;left:12px}
+      .chip-two{top:15px;right:12px}
+      .float-chip{padding:9px 11px;font-size:.78rem}
+    }
+    @media(max-width:440px){
+      .hero-visual{min-height:510px;padding-top:70px}
+      .profile-photo{width:min(56%,190px)}
+      .profile-social{width:100%}
+      .profile-github-toggle{font-size:.66rem}
+    }
   </style>
 </head>
 <body>
