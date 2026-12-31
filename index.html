@@ -31,8 +31,29 @@
       backdrop-filter:blur(16px);border-bottom:1px solid rgba(220,232,248,.9)}
     .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
     .brand{color:var(--blue-dark);font-size:.88rem;font-weight:950;letter-spacing:.15em}
-    .nav-links{display:flex;gap:22px;align-items:center;font-size:.9rem;color:var(--muted)}
-    .nav-links a{text-decoration:none;transition:color .2s}.nav-links a:hover{color:var(--blue)}
+    .menu-toggle{display:grid;place-items:center;width:48px;height:48px;border:1px solid #cfe2fb;border-radius:15px;
+      color:var(--blue-dark);background:#fff;cursor:pointer;box-shadow:0 7px 20px rgba(22,119,255,.09);
+      transition:transform .2s,background .2s,box-shadow .2s;position:relative;z-index:32}
+    .menu-toggle:hover{transform:translateY(-2px);background:#edf6ff;box-shadow:0 12px 25px rgba(22,119,255,.15)}
+    .menu-toggle svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .drawer-backdrop{position:fixed;inset:0;z-index:29;background:rgba(12,34,67,.34);backdrop-filter:blur(3px);opacity:0;transition:opacity .28s}
+    .drawer-backdrop.is-open{opacity:1}
+    .site-drawer{position:fixed;z-index:31;top:0;right:0;width:min(360px,88vw);height:100dvh;padding:30px 24px;
+      background:linear-gradient(155deg,#fff 0%,#edf6ff 100%);border-left:1px solid #cfe2fb;
+      box-shadow:-24px 0 60px rgba(15,67,130,.18);transform:translateX(105%);
+      transition:transform .35s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+    .site-drawer.is-open{transform:translateX(0);visibility:visible}
+    .drawer-heading{display:flex;align-items:center;justify-content:space-between;margin:12px 0 34px;
+      color:var(--blue-dark);font-size:1.15rem;font-weight:950;letter-spacing:.06em}
+    .drawer-close{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);
+      border-radius:13px;background:#fff;color:var(--muted);cursor:pointer}
+    .drawer-close svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+    .site-drawer>a{display:flex;align-items:center;gap:14px;margin:10px 0;padding:17px 16px;
+      border:1px solid #d8e8fb;border-radius:17px;background:rgba(255,255,255,.88);color:var(--ink);
+      text-decoration:none;font-weight:850;transition:transform .2s,border-color .2s,background .2s}
+    .site-drawer>a:hover{transform:translateX(-4px);border-color:#8fc2ff;background:#fff}
+    .site-drawer>a>svg{width:23px;height:23px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .drawer-arrow{margin-left:auto;color:#7eafea;font-size:.78rem;font-weight:900;letter-spacing:.1em}
     .hero{position:relative;min-height:650px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;
       gap:54px;padding:78px 0 88px}
     .hero-copy{position:relative;z-index:2}
@@ -140,14 +161,13 @@
     @keyframes spin{to{transform:rotate(360deg)}}
     @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
     @media(max-width:760px){
-      .nav-links{gap:12px;font-size:.78rem}
       .hero{min-height:auto;grid-template-columns:1fr;gap:30px;padding:56px 0 48px}
       .hero-visual{min-height:340px}.profile-photo{width:min(62%,240px)}
       .cards{grid-template-columns:1fr}.section-heading{align-items:center}
       .social-card{align-items:flex-start;flex-direction:column;padding:26px}.social-card::after{right:0}
     }
     @media(max-width:440px){
-      .wrap{width:min(100% - 30px,1100px)}.nav-links{gap:9px}.nav-links a{font-size:.72rem}
+      .wrap{width:min(100% - 30px,1100px)}
       .brand{font-size:.75rem}.hero-visual{min-height:300px}.float-chip{padding:9px 11px;font-size:.82rem}
       .section-index{font-size:1.8rem}
     }
@@ -162,8 +182,15 @@
   <header class="site-header">
     <div class="wrap nav">
       <div class="brand">MY PROFILE / 林士翔</div>
-      <nav class="nav-links" aria-label="主要導覽">
-        <a href="#about">關於我</a><a href="#interests">興趣專長</a><a href="#awards">獲獎紀錄</a><a href="#social">社群</a>
+      <button class="menu-toggle" type="button" aria-label="開啟導覽選單" aria-controls="site-drawer" aria-expanded="false">
+        <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="drawer-backdrop" hidden></div>
+      <nav class="site-drawer" id="site-drawer" aria-label="主要導覽" aria-hidden="true" inert>
+        <div class="drawer-heading"><span>快速導覽</span><button class="drawer-close" type="button" aria-label="關閉導覽選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div>
+        <a href="#interests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6l10 10-6 6L4 10Z"/><path d="M8 8h.01"/></svg><span>興趣</span><span class="drawer-arrow">01</span></a>
+        <a href="#awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"/></svg><span>個人經歷</span><span class="drawer-arrow">02</span></a>
+        <a href="#social"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>社群媒體</span><span class="drawer-arrow">03</span></a>
       </nav>
     </div>
   </header>
@@ -221,6 +248,35 @@
   <footer>© <span id="year"></span> 林士翔 · 感謝來訪！</footer>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Lucide 風格漢堡選單與側邊抽屜
+    const menuToggle = document.querySelector(".menu-toggle");
+    const drawer = document.querySelector(".site-drawer");
+    const drawerBackdrop = document.querySelector(".drawer-backdrop");
+    const drawerClose = document.querySelector(".drawer-close");
+    const drawerLinks = drawer.querySelectorAll("a");
+    const menuOpenIcon = '<svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+    const menuCloseIcon = '<svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>';
+    function setDrawer(open) {
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "關閉導覽選單" : "開啟導覽選單");
+      menuToggle.innerHTML = open ? menuCloseIcon : menuOpenIcon;
+      drawer.classList.toggle("is-open", open);
+      drawerBackdrop.hidden = !open;
+      drawerBackdrop.classList.toggle("is-open", open);
+      drawer.setAttribute("aria-hidden", String(!open));
+      drawer.inert = !open;
+      document.body.style.overflow = open ? "hidden" : "";
+      if (open) drawerClose.focus();
+      else menuToggle.focus();
+    }
+    menuToggle.addEventListener("click", () => setDrawer(menuToggle.getAttribute("aria-expanded") !== "true"));
+    drawerClose.addEventListener("click", () => setDrawer(false));
+    drawerBackdrop.addEventListener("click", () => setDrawer(false));
+    drawerLinks.forEach(link => link.addEventListener("click", () => setDrawer(false)));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") setDrawer(false);
+    });
 
     // 區塊進入畫面時平滑顯示
     const revealItems = document.querySelectorAll(".reveal");
