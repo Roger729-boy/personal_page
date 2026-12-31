@@ -193,12 +193,55 @@
       animation-iteration-count:1!important;transition-duration:.01ms!important}
       .reveal{opacity:1;transform:none}
     }
+
+    /* 科技未來風：深色／淺色主題 */
+    .theme-toggle{display:grid;place-items:center;width:48px;height:48px;border:1px solid #cfe2fb;border-radius:15px;
+      color:var(--blue-dark);background:#fff;cursor:pointer;box-shadow:0 7px 20px rgba(22,119,255,.09);transition:transform .2s,background .2s}
+    .theme-toggle:hover{transform:translateY(-2px)}
+    .theme-toggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .theme-moon{display:none}
+    :root[data-theme="dark"] .theme-toggle{background:#17243b;border-color:#304563;color:#a9caff}
+    :root[data-theme="dark"] .theme-sun{display:none}
+    :root[data-theme="dark"] .theme-moon{display:block}
+    .timeline{position:relative;display:grid;gap:18px;padding-left:28px}
+    .timeline::before{content:"";position:absolute;left:8px;top:12px;bottom:12px;width:2px;background:linear-gradient(#399bff,#8b75ff);opacity:.7}
+    .timeline-item{padding:26px 28px 26px 32px}
+    .timeline-item::before{content:"";position:absolute;left:-27px;top:35px;width:13px;height:13px;border:3px solid #fff;border-radius:50%;background:#258cff;box-shadow:0 0 0 4px rgba(37,140,255,.2)}
+    .timeline-date{display:inline-flex;margin-bottom:12px;padding:6px 11px;border-radius:999px;background:#eaf3ff;color:#0756c9;font-size:.78rem;font-weight:900;letter-spacing:.04em}
+    .photo-feature{display:grid;grid-template-columns:minmax(220px,.8fr) 1.2fr;align-items:center;gap:28px}
+    .photo-feature>img{display:block;width:100%;max-height:390px;aspect-ratio:4/3;object-fit:cover;object-position:center;border-radius:19px}
+    .photo-caption h3{margin:10px 0;font-size:1.5rem}
+    .photo-caption p{color:var(--muted);line-height:1.9}
+    :root[data-theme="dark"]{--bg:#07101f;--white:#101d31;--ink:#e7f0ff;--muted:#a5b5cc;--blue:#65aaff;--blue-dark:#8dbdff;--blue-pale:#172b48;--line:#263b59;--shadow:0 18px 50px rgba(0,0,0,.28)}
+    :root[data-theme="dark"] body{background:radial-gradient(circle at 8% 12%,rgba(22,119,255,.17),transparent 24rem),radial-gradient(circle at 92% 38%,rgba(122,76,255,.13),transparent 26rem),var(--bg)}
+    :root[data-theme="dark"] body::before{opacity:.16}
+    :root[data-theme="dark"] .site-header{background:rgba(7,16,31,.86);border-bottom-color:#263b59}
+    :root[data-theme="dark"] .brand{color:#9bc8ff}
+    :root[data-theme="dark"] .menu-toggle,:root[data-theme="dark"] .drawer-close{background:#12213a;border-color:#304563;color:#a9caff}
+    :root[data-theme="dark"] .site-drawer{background:linear-gradient(155deg,#101d31,#0a1527);border-left-color:#304563}
+    :root[data-theme="dark"] .drawer-heading,:root[data-theme="dark"] .site-drawer>a{color:#e7f0ff}
+    :root[data-theme="dark"] .site-drawer>a{background:#14243b;border-color:#304563}
+    :root[data-theme="dark"] .eyebrow,:root[data-theme="dark"] .card,:root[data-theme="dark"] .github-toggle-row{background:rgba(16,29,49,.94);border-color:#263b59;color:#e7f0ff}
+    :root[data-theme="dark"] .hero-visual{background:linear-gradient(145deg,#142844,#101a2d);border-color:#304563}
+    :root[data-theme="dark"] .float-chip{background:rgba(17,34,57,.94);border-color:#304563;color:#e7f0ff}
+    :root[data-theme="dark"] .section-badge,:root[data-theme="dark"] .tag,:root[data-theme="dark"] .card-icon,:root[data-theme="dark"] .github-profile-mark{background:#172b48;border-color:#304563;color:#a9caff}
+    :root[data-theme="dark"] .timeline-date,:root[data-theme="dark"] .award-rank{background:#172f50;color:#a9caff}
+    :root[data-theme="dark"] .timeline-item::before{border-color:#101d31}
+    :root[data-theme="dark"] .social-card,:root[data-theme="dark"] .github-profile-card,:root[data-theme="dark"] .quote-banner{background:linear-gradient(110deg,#101d31,#172b48);border-color:#304563;color:#dceaff}
+    :root[data-theme="dark"] .social-link,:root[data-theme="dark"] .primary-link{color:#07101f}
+    :root[data-theme="dark"] .ghost-link{background:#12213a;border-color:#304563;color:#a9caff}
+    :root[data-theme="dark"] footer{border-top-color:#263b59}
+    @media(max-width:760px){.photo-feature{grid-template-columns:1fr}.photo-feature>img{max-height:320px}}
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap nav">
       <div class="brand">MY PROFILE / 林士翔</div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色模式" aria-pressed="false">
+        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>
+      </button>
       <button class="menu-toggle" type="button" aria-label="開啟導覽選單" aria-controls="site-drawer" aria-expanded="false">
         <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
@@ -206,7 +249,9 @@
       <nav class="site-drawer" id="site-drawer" aria-label="主要導覽" aria-hidden="true" inert>
         <div class="drawer-heading"><span>快速導覽</span><button class="drawer-close" type="button" aria-label="關閉導覽選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div>
         <a href="#interests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6l10 10-6 6L4 10Z"/><path d="M8 8h.01"/></svg><span>興趣</span><span class="drawer-arrow">01</span></a>
+        <a href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3Z"/></svg><span>技能專長</span><span class="drawer-arrow">02</span></a>
         <a href="#awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"/></svg><span>個人經歷</span><span class="drawer-arrow">02</span></a>
+        <a href="#photos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>個人照片</span><span class="drawer-arrow">04</span></a>
         <a href="#social"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>社群媒體</span><span class="drawer-arrow">03</span></a>
       </nav>
     </div>
@@ -219,7 +264,7 @@
         <span class="eyebrow">HELLO, NICE TO MEET YOU</span>
         <div class="hero-kicker">WELCOME TO MY WORLD</div>
         <h1>我是<br><span>林士翔</span></h1>
-        <p class="intro">嗨！歡迎來到我的個人介紹頁面。我平常喜歡打籃球，也喜歡和朋友一起打麻將。至於我的專長，就是睡覺！希望透過這個頁面，讓大家更認識我。</p>
+        <p class="intro">嗨！歡迎來到我的個人介紹頁面。我平常喜歡打籃球，也喜歡和朋友一起打麻將；同時對音樂、電子、資訊與程式設計充滿興趣。希望透過這個頁面，讓大家更認識我。</p>
         <div class="hero-actions">
           <a class="primary-link" href="#awards">看看我的經歷 <span>↘</span></a>
           <a class="ghost-link" href="#social">聯絡我的社群</a>
@@ -243,18 +288,38 @@
       </div>
     </section>
 
+
+    <section id="skills" class="reveal">
+      <div class="section-heading"><div><span class="section-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3Z"/></svg># SKILLS</span><h2 class="section-title">技能專長</h2><p class="section-subtitle">持續探索、練習，把興趣慢慢累積成能力。</p></div><div class="section-index">02</div></div>
+      <div class="cards skills-grid">
+        <article class="card skill-card"><div class="card-icon"><svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3>音樂</h3><p>透過木笛演奏與音樂比賽累積經驗，享受音樂帶來的表達與合作。</p><div class="tags"><span class="tag">木笛</span><span class="tag">音樂演出</span><span class="tag">團隊合作</span></div></article>
+        <article class="card skill-card"><div class="card-icon"><svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg></div><h3>電子</h3><p>對電子電路與硬體實作有興趣，持續累積電子相關知識與實作經驗。</p><div class="tags"><span class="tag">電子電路</span><span class="tag">硬體實作</span></div></article>
+        <article class="card skill-card"><div class="card-icon"><svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 9h10m-10 4h6"/></svg></div><h3>資訊</h3><p>喜歡接觸資訊科技，探索電腦、網路與數位工具的應用。</p><div class="tags"><span class="tag">資訊科技</span><span class="tag">網路概念</span></div></article>
+        <article class="card skill-card"><div class="card-icon"><svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></svg></div><h3>程式設計</h3><p>透過 HTML、CSS 與 JavaScript 製作個人網站，持續練習程式邏輯與網頁設計。</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></article>
+      </div>
+    </section>
+
     <section id="awards" class="reveal">
-      <div class="section-heading"><div><span class="section-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6l10 10-6 6L4 10Z"/><path d="M8 8h.01"/></svg># 個人經歷</span><h2 class="section-title">個人經歷與獲獎紀錄</h2><p class="section-subtitle">每一次努力，都值得被好好記錄。</p></div><div class="section-index">02</div></div>
-      <div class="cards">
-        <article class="card award-card"><div class="card-icon"><svg class="lucide-icon" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="music"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3>宜蘭縣學生音樂比賽</h3><p>團體組特優</p><span class="award-rank">EXCELLENCE</span><div class="tags"><span class="tag">特優</span><span class="tag">宜蘭縣</span></div></article>
-        <article class="card award-card"><div class="card-icon"><svg class="lucide-icon" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="trophy"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"/></svg></div><h3>全國學生音樂比賽</h3><p>團體組特優</p><span class="award-rank">EXCELLENCE</span><div class="tags"><span class="tag">特優</span><span class="tag">全國賽</span></div></article>
+      <div class="section-heading"><div><span class="section-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6l10 10-6 6L4 10Z"/><path d="M8 8h.01"/></svg># 個人經歷</span><h2 class="section-title">個人經歷與獲獎紀錄</h2><p class="section-subtitle">每一次努力，都值得被好好記錄。</p></div><div class="section-index">03</div></div>
+      <div class="timeline">
+        <article class="card award-card timeline-item"><span class="timeline-date">年份待補</span><div class="card-icon"><svg class="lucide-icon" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="music"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3>宜蘭縣學生音樂比賽</h3><p>團體組特優</p><span class="award-rank">EXCELLENCE</span><div class="tags"><span class="tag">特優</span><span class="tag">宜蘭縣</span></div></article>
+        <article class="card award-card timeline-item"><span class="timeline-date">年份待補</span><div class="card-icon"><svg class="lucide-icon" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="trophy"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"/></svg></div><h3>全國學生音樂比賽</h3><p>團體組特優</p><span class="award-rank">EXCELLENCE</span><div class="tags"><span class="tag">特優</span><span class="tag">全國賽</span></div></article>
         <article class="card award-card"><div class="card-icon"><svg class="lucide-icon" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="music-2"><circle cx="8" cy="18" r="3"/><path d="M11 18V5l10-2v13M11 9l10-2"/></svg></div><h3>日本大阪國際木笛大賽</h3><p>銀賞獎</p><span class="award-rank">SILVER AWARD</span><div class="tags"><span class="tag">銀賞</span><span class="tag">國際賽事</span></div></article>
         <article class="card award-card"><div class="card-icon"><svg class="lucide-icon" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="medal"><circle cx="12" cy="8" r="6"/><path d="m8.2 13-1.2 8 5-3 5 3-1.2-8"/></svg></div><h3>宜蘭縣技藝競賽</h3><p>第一名</p><span class="award-rank">1ST PLACE</span><div class="tags"><span class="tag">第一名</span><span class="tag">技藝競賽</span></div></article>
       </div>
     </section>
 
+
+    <section id="photos" class="reveal">
+      <div class="section-heading"><div><span class="section-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg># PHOTOS</span><h2 class="section-title">個人照片</h2><p class="section-subtitle">用照片留下自己的生活片段。</p></div><div class="section-index">04</div></div>
+      <article class="photo-feature card">
+        <img src="./1000019644.jpg" alt="林士翔的個人照片展示">
+        <div class="photo-caption"><span class="social-label">MY MOMENT</span><h3>林士翔｜個人紀錄</h3><p>目前先展示網站原有的個人照片；之後可以再加入音樂、電子實作與生活活動的照片。</p></div>
+      </article>
+    </section>
+
     <section id="social" class="reveal">
-      <div class="section-heading"><div><span class="section-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6l10 10-6 6L4 10Z"/><path d="M8 8h.01"/></svg># 社群媒體</span><h2 class="section-title">社群媒體</h2><p class="section-subtitle">歡迎到 Instagram 找我。</p></div><div class="section-index">03</div></div>
+      <div class="section-heading"><div><span class="section-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6l10 10-6 6L4 10Z"/><path d="M8 8h.01"/></svg># 社群媒體</span><h2 class="section-title">社群媒體</h2><p class="section-subtitle">歡迎到 Instagram 找我。</p></div><div class="section-index">05</div></div>
       <div class="social-card">
         <div><div class="social-label">LET'S CONNECT</div><strong>Instagram</strong><p>@shixiang_0729</p></div>
         <a class="social-link" href="https://www.instagram.com/shixiang_0729/" target="_blank" rel="noopener noreferrer">前往我的 IG ↗</a>
@@ -285,6 +350,22 @@
   <footer>© <span id="year"></span> 林士翔 · 感謝來訪！</footer>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // 深色／淺色模式：記住訪客上次選擇
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("roger-theme");
+    if (savedTheme === "dark") {
+      document.documentElement.dataset.theme = "dark";
+      themeToggle.setAttribute("aria-pressed", "true");
+      themeToggle.setAttribute("aria-label", "切換淺色模式");
+    }
+    themeToggle.addEventListener("click", () => {
+      const dark = document.documentElement.dataset.theme !== "dark";
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      themeToggle.setAttribute("aria-pressed", String(dark));
+      themeToggle.setAttribute("aria-label", dark ? "切換淺色模式" : "切換深色模式");
+      localStorage.setItem("roger-theme", dark ? "dark" : "light");
+    });
 
     // GitHub 個人資訊顯示開關
     const githubToggle = document.getElementById("githubToggle");
